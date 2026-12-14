@@ -36,8 +36,8 @@ export default function Navbar({ onMenuClick, onAskQuBy }) {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
-  // Theme preference
   const [theme, setTheme] = useState(
     () => localStorage.getItem("quby-theme") || "light"
   );
@@ -48,7 +48,9 @@ export default function Navbar({ onMenuClick, onAskQuBy }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((previous) => previous === "light" ? "dark" : "light");
+    setTheme((previous) =>
+      previous === "light" ? "dark" : "light"
+    );
   };
 
   const currentModule = modules.find(
@@ -74,6 +76,7 @@ export default function Navbar({ onMenuClick, onAskQuBy }) {
         setShowNotifications(false);
         setShowHelp(false);
         setShowProfile(false);
+        setShowLogoutConfirm(false);
       }
     };
 
@@ -85,6 +88,14 @@ export default function Navbar({ onMenuClick, onAskQuBy }) {
     navigate(path);
     setSearch("");
     setShowSearch(false);
+    setShowProfile(false);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("quby-demo-user");
+    setShowLogoutConfirm(false);
+    setShowProfile(false);
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -191,7 +202,6 @@ export default function Navbar({ onMenuClick, onAskQuBy }) {
 
         <div className="demo-label">DEMO</div>
 
-        {/* Dark / Light Mode */}
         <button
           className="icon-button theme-toggle"
           onClick={toggleTheme}
@@ -266,9 +276,11 @@ export default function Navbar({ onMenuClick, onAskQuBy }) {
           {showProfile && (
             <div className="notification-popover">
               <strong>My Workspace</strong>
+
               <p style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <User size={15} /> Demo User
               </p>
+
               <button
                 onClick={() => openModule("/business-settings")}
                 style={{
@@ -279,18 +291,88 @@ export default function Navbar({ onMenuClick, onAskQuBy }) {
                   padding: "10px 0",
                   border: "none",
                   background: "transparent",
-                  color: "inherit"
+                  color: "inherit",
+                  cursor: "pointer"
                 }}
               >
                 <Settings size={15} /> Business Settings
               </button>
-              <p style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <LogOut size={15} /> Demo Mode
-              </p>
+
+              <button
+                onClick={() => {
+                  setShowProfile(false);
+                  setShowLogoutConfirm(true);
+                }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  width: "100%",
+                  padding: "10px 0",
+                  border: "none",
+                  borderTop: "1px solid var(--border)",
+                  background: "transparent",
+                  color: "#c45b52",
+                  cursor: "pointer"
+                }}
+              >
+                <LogOut size={15} /> Logout
+              </button>
             </div>
           )}
         </div>
       </div>
+
+      {showLogoutConfirm && (
+        <div
+          className="demo-modal-overlay"
+          style={{ zIndex: 9999 }}
+          onClick={() => setShowLogoutConfirm(false)}
+        >
+          <div
+            className="demo-modal"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="demo-modal-close"
+              onClick={() => setShowLogoutConfirm(false)}
+              aria-label="Close"
+            >
+              <X size={18} />
+            </button>
+
+            <div style={{ marginBottom: 16, color: "#c45b52" }}>
+              <LogOut size={28} />
+            </div>
+
+            <h2>Log out of QuBy?</h2>
+            <p>Are you sure you want to leave your workspace?</p>
+
+            <div className="demo-modal-actions">
+              <button
+                className="demo-cancel"
+                onClick={() => setShowLogoutConfirm(false)}
+              >
+                Cancel
+              </button>
+
+              <button
+                className="demo-submit"
+                onClick={handleLogout}
+                style={{ background: "#b94c43" }}
+              >
+                Yes, Logout
+              </button>
+            </div>
+
+            <p style={{ fontSize: 11, marginTop: 14, opacity: 0.65 }}>
+              Frontend demo logout · No backend authentication
+            </p>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

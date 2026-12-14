@@ -3548,3 +3548,144 @@
     width: 100%;
   }
 }
+
+/* ==============================
+   LOGOUT CONFIRMATION MODAL
+============================== */
+
+.demo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 25, 19, 0.58);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: logoutFadeIn 0.2s ease;
+}
+
+.demo-modal-overlay .demo-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+  animation: logoutSlideUp 0.25s ease;
+}
+
+.demo-modal-overlay .demo-modal h2 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.demo-modal-overlay .demo-modal p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.demo-modal-overlay .demo-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.demo-modal-overlay .demo-modal-close:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.demo-modal-overlay .demo-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.demo-modal-overlay .demo-modal-actions button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.demo-modal-overlay .demo-cancel {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.demo-modal-overlay .demo-cancel:hover {
+  background: var(--border);
+}
+
+.demo-modal-overlay .demo-submit {
+  border: none;
+  background: #b94c43;
+  color: #fff;
+}
+
+.demo-modal-overlay .demo-submit:hover {
+  background: #a63e36;
+  transform: translateY(-1px);
+}
+
+.demo-modal-overlay .demo-modal-actions button:focus-visible,
+.demo-modal-overlay .demo-modal-close:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@keyframes logoutFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes logoutSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-modal-overlay .demo-modal {
+    padding: 26px 22px;
+    border-radius: 16px;
+  }
+
+  .demo-modal-overlay .demo-modal h2 {
+    font-size: 20px;
+  }
+
+  .demo-modal-overlay .demo-modal-actions {
+    flex-direction: column-reverse;
+  }
+}
